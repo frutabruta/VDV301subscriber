@@ -2,7 +2,7 @@
 #define PCSSUBSCRIBER_H
 
 //#include "VDV301subscriber/ibisipsubscriberonepublisher.h"
-#include "VDV301subscriber/ibisipsubscribermultiplepublishers.h"
+#include "ibisipsubscribermultiplepublishers.h"
 #include "xmlgeneratorsubscriberpcs.h"
 #include "pcspublisherstruct.h"
 

@@ -1,7 +1,7 @@
 #ifndef XMLGENERATORSUBSCRIBERPCS_H
 #define XMLGENERATORSUBSCRIBERPCS_H
 
-#include "VDV301subscriber/xmlgeneratorsubscriber.h"
+#include "xmlgeneratorsubscriber.h"
 class XmlGeneratorSubscriberPcs : public XmlGeneratorSubscriber
 {
 public:

@@ -1,7 +1,7 @@
 #ifndef PCSPUBLISHERSTRUCT_H
 #define PCSPUBLISHERSTRUCT_H
 
-#include "VDV301subscriber/publisherstruct.h"
+#include "publisherstruct.h"
 
 class PcsPublisherStruct : public PublisherStruct
 {

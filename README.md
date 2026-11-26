@@ -6,6 +6,12 @@ Qt C++ library to be used in VDV301 subscriber devices
 - DeviceManagementService (1.0)
 
 # Changelog
+- 20261126_1943
+    - updated Vdv301DataStructures
+        - working date overrides
+    - added Vdv301PcsSubscriberMinimalExample
+    - PcsSubscriber include path fixes
+
 - 20261013_2055
     - fixed submodule QZeroconf to HelloOO7 version
 
