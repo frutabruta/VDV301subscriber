@@ -6,6 +6,9 @@ Qt C++ library to be used in VDV301 subscriber devices
 - DeviceManagementService (1.0)
 
 # Changelog
+- 20261127_0059
+    - XmlParserPcs::parseBasicNumbers 
+        - added doorId
 - 20261126_1943
     - updated Vdv301DataStructures
         - working date overrides
