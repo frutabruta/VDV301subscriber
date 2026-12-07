@@ -97,7 +97,6 @@ void PcsSubscriber::slotNewPublisherAdded(PublisherStruct publisherStruct)
 {
     qDebug()<<Q_FUNC_INFO;
     pcsPublisherList<<PcsPublisherStruct(publisherStruct,1);
-
 }
 
 

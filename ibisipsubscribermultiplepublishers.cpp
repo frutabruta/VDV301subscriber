@@ -147,6 +147,8 @@ void IbisIpSubscriberMultiplePublishers::slotAddServiceManualForce(PublisherStru
         else
         {
             qCDebug(IbisIpSubscriberMultiplePublishersLog)<<"publisher already on list";
+            emit signalIsSubscriptionSuccessful(true);
+            emit signalSubscriptionSuccessful(publisher);
         }
 
     }
@@ -275,6 +277,22 @@ void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString respo
         if (activeNodes.isEmpty())
         {
             qCDebug(IbisIpSubscriberMultiplePublishersLog) << "Missing <Active> element";
+
+            QDomNodeList errorNodes = doc.elementsByTagName("OperationErrorMessage");
+            if(!errorNodes.isEmpty())
+            {
+                QString errorString=errorNodes.at(0).toElement().text();
+
+                qCDebug(IbisIpSubscriberMultiplePublishersLog)<<"errorString: "<<errorString;
+                if(errorString=="Subscription already known")
+                {
+                    emit signalIsSubscriptionSuccessful(true);
+                    emit signalSubscriptionSuccessful(publisherServiceCandidate);
+                    emit signalError(doc.toString());
+                    return;
+                }
+            }
+
             emit signalIsSubscriptionSuccessful(false);
             emit signalError(doc.toString());
             return;
@@ -317,6 +335,7 @@ void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString respo
         {
             //this->isSubscriptionActive = false;
             emit signalIsUnsubscriptionSuccesful(true);
+            emit signalSubscriptionSuccessful(publisherServiceCandidate);
          //   emit signalUnsubscriptionSuccessful(subscribedService);
         }
         else
@@ -326,10 +345,32 @@ void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString respo
             emit signalError("unsubscription failed");
         }
     }
+    else if(rootTag=="DataAcceptedResponse")
+    {
+        QDomNodeList acceptedNodes = doc.elementsByTagName("DataAccepted");
+
+        if(!acceptedNodes.isEmpty())
+        {
+            QString acceptedResult=acceptedNodes.at(0).firstChildElement("Value").text();
+
+            qCInfo(IbisIpSubscriberMultiplePublishersLog)<<"Data Accepted result:"<<acceptedResult;
+        }
+        else
+        {
+
+            QDomNodeList errorNodes = doc.elementsByTagName("OperationErrorMessage");
+            if(!errorNodes.isEmpty())
+            {
+                QString errorString=errorNodes.at(0).toElement().text();
+
+                qCWarning(IbisIpSubscriberMultiplePublishersLog)<<"errorString: "<<errorString;
+                emit signalError(errorString);
+
+            }
+        }
+    }
     else
     {
         qCDebug(IbisIpSubscriberMultiplePublishersLog)<<" unexpected tag "<<rootTag;
     }
-
-
 }

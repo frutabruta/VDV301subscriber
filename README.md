@@ -6,6 +6,13 @@ Qt C++ library to be used in VDV301 subscriber devices
 - DeviceManagementService (1.0)
 
 # Changelog
+- 20261207_2251
+    - IbisIpSubscriberMultiplePublishers::slotAddServiceManualForce
+        - already on list emits succesful subscription
+    - IbisIpSubscriberMultiplePublishers::slotHandleResponseContent
+        - already on list emits succesful subscription
+        - DataAccepted handling
+
 - 20261126_1943
     - updated Vdv301DataStructures
         - working date overrides
