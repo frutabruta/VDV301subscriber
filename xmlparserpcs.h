@@ -7,7 +7,7 @@ class XmlParserPcs
 {
 public:
     XmlParserPcs();
-    bool parseBasicNumbers(QString input, int &normalIn, int &normalOut);
+    bool parseBasicNumbers(QString input, int &normalIn, int &normalOut, int &doorNumber);
 };
 
 #endif // XMLPARSERPCS_H

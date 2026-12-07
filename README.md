@@ -13,6 +13,9 @@ Qt C++ library to be used in VDV301 subscriber devices
         - already on list emits succesful subscription
         - DataAccepted handling
 
+- 20261127_0059
+    - XmlParserPcs::parseBasicNumbers 
+        - added doorId
 - 20261126_1943
     - updated Vdv301DataStructures
         - working date overrides
