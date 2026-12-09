@@ -59,8 +59,8 @@ public slots:
 
 protected slots:
     void slotServiceRemoved(QZeroConfService zcs);
-
-    void slotHandleResponseContent(QString responseContent);
+    
+    void slotHandleResponseContent(QString responseContent, QUrl replyUrl);
     void slotSubscriptionFailed(bool subscriptionSuccesful);
 signals:
     void signalSubscriptionSuccessful(PublisherStruct zcs);

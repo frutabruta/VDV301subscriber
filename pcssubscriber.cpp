@@ -15,7 +15,7 @@ void PcsSubscriber::allConnects()
     connect(&zeroConf, &QZeroConf::serviceRemoved, this, &PcsSubscriber::slotRemoveDnsSd);
     connect(&zeroConf, &QZeroConf::serviceUpdated, this, &PcsSubscriber::slotRemoveDnsSd);
 
-    connect(this,&IbisIpSubscriberMultiplePublishers::signalSubscriptionSuccessful,  this, &PcsSubscriber::slotNewPublisherAdded);
+    connect(this, &IbisIpSubscriberMultiplePublishers::signalSubscriptionSuccessful, this, &PcsSubscriber::slotNewPublisherAdded);
     connect(this, &IbisIpSubscriberMultiplePublishers::signalNewPublisherDiscovered, this, &PcsSubscriber::slotNewPublisherDiscovered);
 
 
@@ -83,7 +83,7 @@ void PcsSubscriber::setCountersZero(PcsPublisherStruct pcsPublisher)
 
 void PcsSubscriber::slotStartCountingFinished(QString input)
 {
-    emit responseReceived(input);
+    emit signalResponseReceived(input);
 }
 
 void PcsSubscriber::slotNewPublisherDiscovered(PublisherStruct publisherStruct)
@@ -97,6 +97,7 @@ void PcsSubscriber::slotNewPublisherAdded(PublisherStruct publisherStruct)
 {
     qDebug()<<Q_FUNC_INFO;
     pcsPublisherList<<PcsPublisherStruct(publisherStruct,1);
+    emit signalPublisherListUpdate();
 }
 
 

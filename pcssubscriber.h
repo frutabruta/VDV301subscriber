@@ -7,11 +7,9 @@
 #include "pcspublisherstruct.h"
 
 
-class PcsSubscriber :  public IbisIpSubscriberMultiplePublishers // public IbisIpSubscriberOnePublisher
+class PcsSubscriber :  public IbisIpSubscriberMultiplePublishers
 {
     Q_OBJECT
-
-
 public:
 
     explicit PcsSubscriber(QString serviceName, QString structureName, QString version, QString serviceType, int portNumber);
@@ -22,23 +20,19 @@ public:
 
     QVector<PcsPublisherStruct> pcsPublisherList;
 
-
     void allConnects();
-
 
 public slots:
     void slotStartCountingFinished(QString input);
     void slotNewPublisherAdded(PublisherStruct publisherStruct);
     void slotNewPublisherDiscovered(PublisherStruct publisherStruct);
+
 private:
     XmlGeneratorSubscriberPcs xmlGeneratorSubscriber;
 
 signals:
-    void responseReceived(QString data);
-
-
-
-
+    void signalResponseReceived(QString data);
+    void signalPublisherListUpdate();
 };
 
 #endif // PCSSUBSCRIBER_H

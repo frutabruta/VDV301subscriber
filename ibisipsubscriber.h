@@ -121,7 +121,7 @@ signals:
     int signalError (QString errorText);
     void signalUpdateDeviceList();
     void signalSubscriptionLost();
-    void signalResponseNotEmpty(QString response);
+    void signalResponseNotEmpty(QString response,QUrl replyUrl);
 
     void signalAddressUpdate(QHostAddress address);
     void signalIsSubscriptionSuccesful(bool result);

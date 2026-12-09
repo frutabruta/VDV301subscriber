@@ -247,7 +247,7 @@ void IbisIpSubscriberMultiplePublishers::slotHandleReceivedData(QString received
 
 
 
-void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString responseContent)
+void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString responseContent, QUrl replyUrl)
 {
     qCDebug(IbisIpSubscriberMultiplePublishersLog) << "data response:" << responseContent;
 
@@ -286,6 +286,8 @@ void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString respo
                 qCDebug(IbisIpSubscriberMultiplePublishersLog)<<"errorString: "<<errorString;
                 if(errorString=="Subscription already known")
                 {
+                    qCInfo(IbisIpSubscriberMultiplePublishersLog)<<"subscription already known "<<publisherServiceCandidate.dumpToQString()<<" response QUrl: "<<replyUrl;
+
                     emit signalIsSubscriptionSuccessful(true);
                     emit signalSubscriptionSuccessful(publisherServiceCandidate);
                     emit signalError(doc.toString());
@@ -306,7 +308,9 @@ void IbisIpSubscriberMultiplePublishers::slotHandleResponseContent(QString respo
         {
             //subscribedService = subscribeServiceCandidate;
             //this->isSubscriptionActive = true;
+            qCInfo(IbisIpSubscriberMultiplePublishersLog)<<"successful subscribed to "<<publisherServiceCandidate.dumpToQString()<<" response QUrl: "<<replyUrl;
             emit signalIsSubscriptionSuccessful(true);
+            emit signalSubscriptionSuccessful(publisherServiceCandidate);
            // emit signalSubscriptionSuccessful(subscribedService);
         }
         else

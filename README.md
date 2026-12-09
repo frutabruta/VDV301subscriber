@@ -6,6 +6,19 @@ Qt C++ library to be used in VDV301 subscriber devices
 - DeviceManagementService (1.0)
 
 # Changelog
+- 20261209_1535
+    - DevMgmtSubscriber2
+        - removed unused signals
+    - IbisIpSubscriber::slotHttpRequestFinished()
+        - added replyUrl to signalResponseNotEmpty
+    - IbisIpSubscriberOnePublisher::slotHandleResponseContent
+        - added replyUrl as a parameter
+    - IbisIpSubscriberMultiplePublishers::slotHandleResponseContent
+        - added replyUrl as a parameter
+        - added usage of signalSubscriptionSuccessful(publisherServiceCandidate)
+    - PcsSubscriber::slotNewPublisherAdded
+        - added signalPublisherListUpdate
+    
 - 20261207_2251
     - IbisIpSubscriberMultiplePublishers::slotAddServiceManualForce
         - already on list emits succesful subscription

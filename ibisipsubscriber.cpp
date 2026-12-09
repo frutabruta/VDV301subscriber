@@ -464,6 +464,8 @@ void IbisIpSubscriber::slotHttpRequestFinished()
         emit signalIsSubscriptionSuccesful(false);
         return;
     }
+
+    QUrl replyUrl=reply->url();
     qCDebug(IbisIpSubscriberLog) << Q_FUNC_INFO
                                  << "URL:" << reply->url()
                                  << "HTTP status:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
@@ -489,7 +491,7 @@ void IbisIpSubscriber::slotHttpRequestFinished()
     const QByteArray bts = reply->readAll();
     const QString str = QString::fromUtf8(bts);
 
-    emit signalResponseNotEmpty(str);
+    emit signalResponseNotEmpty(str,replyUrl);
 
     reply->deleteLater();
 }

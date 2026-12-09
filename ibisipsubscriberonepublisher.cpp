@@ -359,7 +359,7 @@ void IbisIpSubscriberOnePublisher::slotHeartbeatTimeout()
 
 
 
-void IbisIpSubscriberOnePublisher::slotHandleResponseContent(QString responseContent)
+void IbisIpSubscriberOnePublisher::slotHandleResponseContent(QString responseContent,QUrl replyUrl)
 {
     qCDebug(IbisIpSubscriberOnePublisherLog) << "data response:" << responseContent;
 
@@ -400,7 +400,7 @@ void IbisIpSubscriberOnePublisher::slotHandleResponseContent(QString responseCon
         if (subscriptionResult.compare("true", Qt::CaseInsensitive) == 0)
         {
             subscribedService = subscribeServiceCandidate;
-            qCInfo(IbisIpSubscriberOnePublisherLog)<<"successful subscribed to "<<subscribedService.dumpToQString();
+            qCInfo(IbisIpSubscriberOnePublisherLog)<<"successful subscribed to "<<subscribedService.dumpToQString()<<" response QUrl: "<<replyUrl;
             this->isSubscriptionActive = true;
             emit signalIsSubscriptionSuccesful(true);
             emit signalSubscriptionSuccessful(subscribedService);

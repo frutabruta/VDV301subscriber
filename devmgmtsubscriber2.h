@@ -21,10 +21,10 @@ private:
     void slotHandleReceivedData(QString receivedData);
     int indexOfSubscriberOnListByIp(QVector<DevMgmtPublisherStruct> deviceList, QHostAddress hostAddress);
 signals:
-    void signalSubscriptionSuccessful(QZeroConfService zcs);
-    void signalIsSubscriptionSuccessful2(bool result);
-    void signalUnsubscriptionSuccessful(QZeroConfService zcs);
-    void signalIsUnsubscriptionSuccessful(bool result);
+    //void signalSubscriptionSuccessful(QZeroConfService zcs);
+    //void signalIsSubscriptionSuccessful2(bool result);
+    //void signalUnsubscriptionSuccessful(QZeroConfService zcs);
+    //void signalIsUnsubscriptionSuccessful(bool result);
 
 };
 
